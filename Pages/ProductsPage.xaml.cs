@@ -34,13 +34,28 @@ namespace UP._02._01.Pages
             }
             if (BorderManagement != null)
             {
-                if (SessionManager.IsAdmin)
+                if (SessionManager.IsManagerOrAdmin)
                 {
                     BorderManagement.Visibility = Visibility.Visible;
                 }
                 else
                 {
                     BorderManagement.Visibility = Visibility.Collapsed;
+                }
+            }
+            if (BtnAddProduct != null && BtnEditProduct != null && BtnDeleteProduct != null)
+            {
+                if (SessionManager.IsAdmin)
+                {
+                    BtnAddProduct.Visibility = Visibility.Visible;
+                    BtnEditProduct.Visibility = Visibility.Visible;
+                    BtnDeleteProduct.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    BtnAddProduct.Visibility = Visibility.Collapsed;
+                    BtnEditProduct.Visibility = Visibility.Collapsed;
+                    BtnDeleteProduct.Visibility = Visibility.Collapsed;
                 }
             }
         }
@@ -266,6 +281,15 @@ namespace UP._02._01.Pages
             if (LvProducts.SelectedItem is Product selectedProduct)
             {
                 BtnEditProduct_Click(sender, e);
+            }
+        }
+
+        private void BtnOrders_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService nav = this.NavigationService;
+            if (nav != null)
+            {
+                nav.Navigate(new OrdersPage());
             }
         }
 
