@@ -7,6 +7,7 @@ using System.Windows.Navigation;
 using Microsoft.EntityFrameworkCore;
 using UP._02._01.Helpers;
 using UP._02._01.Models;
+using UP._02._01.Windows;
 
 namespace UP._02._01.Pages
 {
@@ -16,6 +17,7 @@ namespace UP._02._01.Pages
     public partial class ProductsPage : Page
     {
         private List<Product> _allProducts = new List<Product>();
+        private bool _isEditWindowOpen = false;
 
         public ProductsPage()
         {
@@ -32,7 +34,7 @@ namespace UP._02._01.Pages
             }
             if (BorderManagement != null)
             {
-                if (SessionManager.IsManagerOrAdmin)
+                if (SessionManager.IsAdmin)
                 {
                     BorderManagement.Visibility = Visibility.Visible;
                 }
@@ -204,30 +206,118 @@ namespace UP._02._01.Pages
 
         private void BtnAddProduct_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Функционал добавления товара будет реализован в Модуле 3.", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+            if (_isEditWindowOpen)
+            {
+                return;
+            }
+
+            _isEditWindowOpen = true;
+            try
+            {
+                ProductEditWindow editWindow = new ProductEditWindow();
+                editWindow.Owner = Window.GetWindow(this);
+                if (editWindow.ShowDialog() == true)
+                {
+                    LoadProducts();
+                }
+            }
+            finally
+            {
+                _isEditWindowOpen = false;
+            }
         }
 
         private void BtnEditProduct_Click(object sender, RoutedEventArgs e)
         {
-            if (LvProducts.SelectedItem is Product selectedProduct)
+            if (_isEditWindowOpen)
             {
-                MessageBox.Show("Редактирование товара '" + selectedProduct.ProductName + "' будет реализовано в Модуле 3.", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
             }
-            else
+
+            if (!(LvProducts.SelectedItem is Product selectedProduct))
             {
                 MessageBox.Show("Выберите товар для редактирования.", "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            _isEditWindowOpen = true;
+            try
+            {
+                ProductEditWindow editWindow = new ProductEditWindow(selectedProduct.ProductArticle);
+                editWindow.Owner = Window.GetWindow(this);
+                if (editWindow.ShowDialog() == true)
+                {
+                    LoadProducts();
+                }
+            }
+            finally
+            {
+                _isEditWindowOpen = false;
+            }
+        }
+
+        private void LvProducts_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (!SessionManager.IsAdmin)
+            {
+                return;
+            }
+
+            if (LvProducts.SelectedItem is Product selectedProduct)
+            {
+                BtnEditProduct_Click(sender, e);
             }
         }
 
         private void BtnDeleteProduct_Click(object sender, RoutedEventArgs e)
         {
-            if (LvProducts.SelectedItem is Product selectedProduct)
-            {
-                MessageBox.Show("Удаление товара '" + selectedProduct.ProductName + "' будет реализовано в Модуле 4.", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            else
+            if (!(LvProducts.SelectedItem is Product selectedProduct))
             {
                 MessageBox.Show("Выберите товар для удаления.", "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            try
+            {
+                using (BikeDrive_KosarikovContext context = new BikeDrive_KosarikovContext())
+                {
+                    bool isUsed = context.OrderProduct.Any(op => op.ProductArticle == selectedProduct.ProductArticle);
+                    if (isUsed)
+                    {
+                        MessageBox.Show("Невозможно удалить товар, так как он присутствует в заказах клиентов!", "Ошибка удаления", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+
+                    MessageBoxResult confirmResult = MessageBox.Show("Вы действительно хотите удалить этот товар?", "Подтверждение удаления", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                    if (confirmResult != MessageBoxResult.Yes)
+                    {
+                        return;
+                    }
+
+                    Product? prod = context.Product.Find(selectedProduct.ProductArticle);
+                    if (prod != null)
+                    {
+                        string? photo = prod.ProductPhoto;
+                        context.Product.Remove(prod);
+                        context.SaveChanges();
+
+                        if (!string.IsNullOrEmpty(photo))
+                        {
+                            bool photoUsedByOthers = context.Product.Any(p => p.ProductPhoto == photo);
+                            if (!photoUsedByOthers)
+                            {
+                                ImageHelper.DeleteProductImage(photo);
+                            }
+                        }
+
+                        MessageBox.Show("Товар успешно удален.", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+                        LoadProducts();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка при удалении товара:\n" + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }
