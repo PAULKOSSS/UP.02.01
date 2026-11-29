@@ -1,13 +1,6 @@
-﻿using System.Text;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using System.Windows.Shapes;
+using UP._02._01.Pages;
 
 namespace UP._02._01
 {
@@ -19,6 +12,18 @@ namespace UP._02._01
         public MainWindow()
         {
             InitializeComponent();
+            MainFrame.Navigate(new LoginPage());
+        }
+
+        private void MainFrame_Navigated(object sender, NavigationEventArgs e)
+        {
+            if (e.Content is System.Windows.Controls.Page page)
+            {
+                if (!string.IsNullOrEmpty(page.Title))
+                {
+                    this.Title = page.Title;
+                }
+            }
         }
     }
 }
