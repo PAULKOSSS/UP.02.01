@@ -1,0 +1,119 @@
+<Window x:Class="UP._02._01.Windows.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008" 
+        xmlns:local="clr-namespace:UP._02._01.Windows"
+        mc:Ignorable="d"
+        Title="Заказ" Height="700" Width="650"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock x:Name="TxtTitle" Text="Редактирование заказа" FontSize="18" FontWeight="Bold" Margin="0,0,0,16"/>
+
+        <!-- Form fields -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Order ID (hidden on add, readonly on edit) -->
+                <StackPanel x:Name="PanelOrderId" Margin="0,0,0,12" Visibility="Collapsed">
+                    <TextBlock Text="ID заказа:" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBox x:Name="TxtOrderId" IsReadOnly="True" Background="#F0F0F0"/>
+                </StackPanel>
+
+                <!-- Status -->
+                <StackPanel Margin="0,0,0,12">
+                    <TextBlock Text="Статус заказа:" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="CbStatus"/>
+                </StackPanel>
+
+                <!-- Pickup Point -->
+                <StackPanel Margin="0,0,0,12">
+                    <TextBlock Text="Пункт выдачи:" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="CbPickupPoint"/>
+                </StackPanel>
+
+                <!-- Client -->
+                <StackPanel Margin="0,0,0,12">
+                    <TextBlock Text="Клиент (Пользователь):" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="CbClient"/>
+                </StackPanel>
+
+                <!-- Dates -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Дата заказа:" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <DatePicker x:Name="DpOrderDate"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Дата доставки:" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <DatePicker x:Name="DpDeliveryDate"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Receive Code -->
+                <StackPanel Margin="0,0,0,16">
+                    <TextBlock Text="Код получения:" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBox x:Name="TxtReceiveCode"/>
+                </StackPanel>
+
+                <!-- Order Items (Состав заказа) -->
+                <GroupBox Header="Состав заказа" Padding="10" Margin="0,0,0,16">
+                    <StackPanel>
+                        <!-- Add item panel -->
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="100"/>
+                            </Grid.ColumnDefinitions>
+                            <ComboBox x:Name="CbProduct" Grid.Column="0" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBox x:Name="TxtProductCount" Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center" ToolTip="Количество"/>
+                            <Button x:Name="BtnAddProductItem" Content="Добавить" Grid.Column="2" Click="BtnAddProductItem_Click" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- Items List -->
+                        <ListView x:Name="LvOrderItems" Height="150" HorizontalContentAlignment="Stretch">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="Артикул" Width="100" DisplayMemberBinding="{Binding ProductArticle}"/>
+                                    <GridViewColumn Header="Наименование" Width="280" DisplayMemberBinding="{Binding ProductArticleNavigation.ProductName}"/>
+                                    <GridViewColumn Header="Количество" Width="100" DisplayMemberBinding="{Binding ProductCount}"/>
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+
+                        <Button x:Name="BtnRemoveProductItem" Content="Удалить выбранную позицию" Width="200" HorizontalAlignment="Left" Margin="0,8,0,0" Click="BtnRemoveProductItem_Click"/>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <Grid Grid.Row="2" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="BtnDelete" Grid.Column="0" Content="Удалить заказ" Background="#FFCCCC" Foreground="DarkRed" Padding="12,6" Click="BtnDelete_Click" Visibility="Collapsed"/>
+            <Button x:Name="BtnSave" Grid.Column="2" Content="Сохранить" Padding="16,6" Click="BtnSave_Click"/>
+            <Button x:Name="BtnCancel" Grid.Column="4" Content="Отмена" Padding="16,6" Click="BtnCancel_Click"/>
+        </Grid>
+    </Grid>
+</Window>
