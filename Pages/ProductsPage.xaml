@@ -1,0 +1,151 @@
+<Page x:Class="UP._02._01.Pages.ProductsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:UP._02._01.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="640" d:DesignWidth="960"
+      Title="Каталог товаров">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Navigation Panel -->
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBackgroundBrush}" Padding="16,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image x:Name="ImgLogo" Width="40" Height="40" Margin="0,0,12,0" Stretch="Uniform"/>
+                    <TextBlock Text="Каталог товаров" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtUserDisplayName" Text="Гость" VerticalAlignment="Center" Margin="0,0,16,0" FontWeight="SemiBold"/>
+                    <Button x:Name="BtnLogout" Content="Выйти" Click="BtnLogout_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Catalog Content -->
+        <Grid Grid.Row="1" Margin="10">
+            <ListView x:Name="LvProducts" HorizontalContentAlignment="Stretch" SelectionMode="Single">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="Background" Value="{Binding RowBackground, Mode=OneWay}"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Margin" Value="0,2"/>
+                        <Setter Property="Padding" Value="4"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListViewItem">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="#E0E0E0"
+                                            BorderThickness="1"
+                                            CornerRadius="4"
+                                            Padding="{TemplateBinding Padding}">
+                                        <GridViewRowPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Фото" Width="140">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source="{Binding ProductImage, Mode=OneWay}" Width="120" Height="90" Stretch="Uniform"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="Информация о товаре" Width="580">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="4">
+                                        <!-- Category | Name -->
+                                        <TextBlock FontSize="14" Margin="0,0,0,4">
+                                            <Run Text="{Binding Category.CategoryName, Mode=OneWay}" FontWeight="Bold"/>
+                                            <Run Text=" | " FontWeight="Bold"/>
+                                            <Run Text="{Binding ProductName, Mode=OneWay}" FontWeight="Bold"/>
+                                        </TextBlock>
+
+                                        <!-- Description -->
+                                        <TextBlock Text="{Binding ProductDescription, Mode=OneWay}" TextWrapping="Wrap" FontSize="12" Foreground="#444444" Margin="0,0,0,4"/>
+
+                                        <!-- Manufacturer & Supplier -->
+                                        <TextBlock FontSize="12" Margin="0,0,0,4">
+                                            <Run Text="Производитель: " FontWeight="SemiBold"/>
+                                            <Run Text="{Binding Manufacturer.ManufacturerName, Mode=OneWay}"/>
+                                            <Run Text="  |  Поставщик: " FontWeight="SemiBold"/>
+                                            <Run Text="{Binding Supplier.SupplierName, Mode=OneWay}"/>
+                                        </TextBlock>
+
+                                        <!-- Price and Stock -->
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                            <TextBlock FontSize="13" Margin="0,0,10,0" VerticalAlignment="Center">
+                                                <Run Text="Цена: " FontWeight="SemiBold"/>
+                                            </TextBlock>
+
+                                            <!-- Without discount -->
+                                            <TextBlock FontSize="13" Margin="0,0,16,0" VerticalAlignment="Center"
+                                                       Visibility="{Binding HasDiscount, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse, Mode=OneWay}">
+                                                <Run Text="{Binding OriginalPriceText, Mode=OneWay}" FontWeight="Bold"/>
+                                            </TextBlock>
+
+                                            <!-- With discount -->
+                                            <TextBlock FontSize="13" Margin="0,0,16,0" VerticalAlignment="Center"
+                                                       Visibility="{Binding HasDiscount, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}">
+                                                <Run Text="{Binding OriginalPriceText, Mode=OneWay}" Foreground="Red" TextDecorations="Strikethrough"/>
+                                                <Run Text=" "/>
+                                                <Run Text="{Binding CurrentPriceText, Mode=OneWay}" FontWeight="Bold"/>
+                                            </TextBlock>
+
+                                            <TextBlock FontSize="12" VerticalAlignment="Center">
+                                                <Run Text="Ед: " FontWeight="SemiBold"/>
+                                                <Run Text="{Binding ProductUnit, Mode=OneWay}"/>
+                                                <Run Text="  |  Склад: " FontWeight="SemiBold"/>
+                                                <Run Text="{Binding ProductQuantityInStock, Mode=OneWay}"/>
+                                                <Run Text=" шт."/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="Скидка" Width="140">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding DiscountText, Mode=OneWay}" 
+                                                   FontSize="16" 
+                                                   FontWeight="Bold" 
+                                                   Foreground="DarkRed"
+                                                   HorizontalAlignment="Center"
+                                                   Visibility="{Binding HasDiscount, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}"/>
+                                        <TextBlock Text="Нет скидки" 
+                                                   FontSize="12" 
+                                                   Foreground="Gray" 
+                                                   HorizontalAlignment="Center"
+                                                   Visibility="{Binding HasDiscount, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse, Mode=OneWay}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Grid>
+    </Grid>
+</Page>
