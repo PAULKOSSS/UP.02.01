@@ -10,6 +10,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="60"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -32,8 +33,44 @@
             </StackPanel>
         </Grid>
 
+        <!-- Control Panel (Manager and Administrator only) -->
+        <Border x:Name="PanelControl" Grid.Row="1" Background="#FFF8DC" Padding="10" Visibility="Collapsed">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="180"/>
+                    <ColumnDefinition Width="180"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Search TextBox -->
+                <TextBox x:Name="TxtSearch" Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Center" Height="30" TextChanged="TxtSearch_TextChanged"/>
+                
+                <!-- Filter Manufacturer ComboBox -->
+                <ComboBox x:Name="CbManufacturer" Grid.Column="1" Margin="0,0,10,0" VerticalAlignment="Center" Height="30" SelectionChanged="CbManufacturer_SelectionChanged" DisplayMemberPath="ManufacturerName" SelectedValuePath="ManufacturerID"/>
+
+                <!-- Sort ComboBox -->
+                <ComboBox x:Name="CbSort" Grid.Column="2" Margin="0,0,10,0" VerticalAlignment="Center" Height="30" SelectionChanged="CbSort_SelectionChanged">
+                    <ComboBoxItem Content="Без сортировки" IsSelected="True"/>
+                    <ComboBoxItem Content="Склад: по возрастанию"/>
+                    <ComboBoxItem Content="Склад: по убыванию"/>
+                    <ComboBoxItem Content="Цена: по возрастанию"/>
+                    <ComboBoxItem Content="Цена: по убыванию"/>
+                    <ComboBoxItem Content="Скидка: по возрастанию"/>
+                    <ComboBoxItem Content="Скидка: по убыванию"/>
+                </ComboBox>
+
+                <!-- Counter TextBlock -->
+                <TextBlock x:Name="TxtCounter" Grid.Column="3" Text="Показано: 0 из 0" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold"/>
+
+                <!-- Add Product Button (Admin only) -->
+                <Button x:Name="BtnAddProduct" Grid.Column="4" Content="Добавить товар" Width="120" Height="30" Background="#DAA520" Foreground="White" Click="BtnAddProduct_Click" Visibility="Collapsed"/>
+            </Grid>
+        </Border>
+
         <!-- Catalog ListView -->
-        <ListView x:Name="LvProducts" Grid.Row="1" Margin="10" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListView x:Name="LvProducts" Grid.Row="2" Margin="10" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseDoubleClick="LvProducts_MouseDoubleClick">
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
