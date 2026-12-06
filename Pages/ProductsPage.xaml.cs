@@ -29,6 +29,10 @@ namespace UP._02._01.Pages
                 {
                     PanelControl.Visibility = Visibility.Visible;
                 }
+                if (BtnOrders != null)
+                {
+                    BtnOrders.Visibility = Visibility.Visible;
+                }
             }
             else
             {
@@ -37,6 +41,10 @@ namespace UP._02._01.Pages
                     if (PanelControl != null)
                     {
                         PanelControl.Visibility = Visibility.Visible;
+                    }
+                    if (BtnOrders != null)
+                    {
+                        BtnOrders.Visibility = Visibility.Visible;
                     }
                     if (BtnAddProduct != null)
                     {
@@ -48,6 +56,10 @@ namespace UP._02._01.Pages
                     if (PanelControl != null)
                     {
                         PanelControl.Visibility = Visibility.Collapsed;
+                    }
+                    if (BtnOrders != null)
+                    {
+                        BtnOrders.Visibility = Visibility.Collapsed;
                     }
                 }
             }
@@ -303,6 +315,22 @@ namespace UP._02._01.Pages
             finally
             {
                 _isEditWindowOpen = false;
+            }
+        }
+
+        private void BtnOrders_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                NavigationService.Navigate(new OrdersPage());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Ошибка перехода к заказам: {ex.Message}",
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
         }
 
