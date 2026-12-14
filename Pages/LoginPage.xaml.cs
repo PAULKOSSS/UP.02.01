@@ -9,7 +9,7 @@ using UP._02._01.Models;
 namespace UP._02._01.Pages
 {
     /// <summary>
-    /// Interaction logic for LoginPage.xaml
+    /// Страница авторизации пользователя.
     /// </summary>
     public partial class LoginPage : Page
     {

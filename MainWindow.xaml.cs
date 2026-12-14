@@ -7,7 +7,7 @@ using UP._02._01.Pages;
 namespace UP._02._01
 {
     /// <summary>
-    /// Interaction logic for MainWindow.xaml
+    /// Главное окно приложения.
     /// </summary>
     public partial class MainWindow : Window
     {
