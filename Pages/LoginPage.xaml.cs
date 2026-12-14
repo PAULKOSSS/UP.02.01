@@ -8,6 +8,7 @@ using UP._02._01.Models;
 
 namespace UP._02._01.Pages
 {
+    /// <summary>Страница авторизации пользователей.</summary>
     public partial class LoginPage : Page
     {
         public LoginPage()

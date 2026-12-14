@@ -9,6 +9,7 @@ using UP._02._01.Models;
 
 namespace UP._02._01.Windows
 {
+    /// <summary>Окно добавления и редактирования заказа.</summary>
     public partial class OrderEditWindow : Window
     {
         private Order? _order;

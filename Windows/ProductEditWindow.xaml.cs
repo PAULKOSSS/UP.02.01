@@ -8,6 +8,7 @@ using UP._02._01.Models;
 
 namespace UP._02._01.Windows
 {
+    /// <summary>Окно добавления и редактирования товара.</summary>
     public partial class ProductEditWindow : Window
     {
         private Product? _product;

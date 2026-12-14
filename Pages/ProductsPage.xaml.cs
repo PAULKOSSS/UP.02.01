@@ -11,6 +11,7 @@ using UP._02._01.Windows;
 
 namespace UP._02._01.Pages
 {
+    /// <summary>Страница каталога товаров.</summary>
     public partial class ProductsPage : Page
     {
         private bool _isEditWindowOpen = false;
