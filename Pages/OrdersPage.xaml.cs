@@ -11,9 +11,7 @@ using UP._02._01.Windows;
 
 namespace UP._02._01.Pages
 {
-    /// <summary>
-    /// Interaction logic for OrdersPage.xaml
-    /// </summary>
+    /// <summary>Страница управления заказами.</summary>
     public partial class OrdersPage : Page
     {
         private bool _isEditWindowOpen = false;

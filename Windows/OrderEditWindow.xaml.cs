@@ -9,9 +9,7 @@ using UP._02._01.Models;
 
 namespace UP._02._01.Windows
 {
-    /// <summary>
-    /// Interaction logic for OrderEditWindow.xaml
-    /// </summary>
+    /// <summary>Окно добавления и редактирования заказа.</summary>
     public partial class OrderEditWindow : Window
     {
         private int? _orderId;

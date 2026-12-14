@@ -11,9 +11,7 @@ using UP._02._01.Models;
 
 namespace UP._02._01.Windows
 {
-    /// <summary>
-    /// Interaction logic for ProductEditWindow.xaml
-    /// </summary>
+    /// <summary>Окно добавления и редактирования товара.</summary>
     public partial class ProductEditWindow : Window
     {
         private string? _productArticle;
