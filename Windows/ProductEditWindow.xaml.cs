@@ -110,7 +110,7 @@ namespace UP._02._01.Windows
                     TxtArticle.Text = _currentProduct.ProductArticle;
                     TxtProductName.Text = _currentProduct.ProductName;
                     TxtDescription.Text = _currentProduct.ProductDescription;
-                    TxtCost.Text = _currentProduct.ProductCost.ToString();
+                    TxtCost.Text = _currentProduct.ProductCost.ToString("F2");
                     TxtUnit.Text = _currentProduct.ProductUnit;
                     TxtQuantityInStock.Text = _currentProduct.ProductQuantityInStock.ToString();
                     TxtDiscount.Text = _currentProduct.ProductDiscountCurrent.ToString();

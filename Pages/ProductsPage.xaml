@@ -116,43 +116,43 @@
 
                             <!-- Center Column: Details -->
                             <StackPanel Grid.Column="1" Margin="15,0,15,0" VerticalAlignment="Center">
-                                <TextBlock FontSize="16" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,4">
+                                <TextBlock FontSize="16" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,4" Foreground="{Binding TextColor, Mode=OneWay}">
                                     <Run Text="{Binding CategoryName, Mode=OneWay}"/>
                                     <Run Text=" | "/>
                                     <Run Text="{Binding ProductName, Mode=OneWay}"/>
                                 </TextBlock>
                                 
-                                <TextBlock Text="{Binding DisplayProductDescription, Mode=OneWay}" TextWrapping="Wrap" FontStyle="Italic" Foreground="#555555" Margin="0,0,0,6"/>
+                                <TextBlock Text="{Binding DisplayProductDescription, Mode=OneWay}" TextWrapping="Wrap" FontStyle="Italic" Foreground="{Binding DescriptionColor, Mode=OneWay}" Margin="0,0,0,6"/>
 
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
-                                    <TextBlock Text="Производитель: " FontWeight="SemiBold"/>
-                                    <TextBlock Text="{Binding ManufacturerName, Mode=OneWay}"/>
+                                    <TextBlock Text="Производитель: " FontWeight="SemiBold" Foreground="{Binding TextColor, Mode=OneWay}"/>
+                                    <TextBlock Text="{Binding ManufacturerName, Mode=OneWay}" Foreground="{Binding TextColor, Mode=OneWay}"/>
                                 </StackPanel>
 
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                    <TextBlock Text="Поставщик: " FontWeight="SemiBold"/>
-                                    <TextBlock Text="{Binding SupplierName, Mode=OneWay}"/>
+                                    <TextBlock Text="Поставщик: " FontWeight="SemiBold" Foreground="{Binding TextColor, Mode=OneWay}"/>
+                                    <TextBlock Text="{Binding SupplierName, Mode=OneWay}" Foreground="{Binding TextColor, Mode=OneWay}"/>
                                 </StackPanel>
 
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
-                                    <TextBlock Text="Цена: " FontWeight="SemiBold"/>
+                                    <TextBlock Text="Цена: " FontWeight="SemiBold" Foreground="{Binding TextColor, Mode=OneWay}"/>
                                     <!-- Base price crossed out if discount > 0 -->
                                     <TextBlock Text="{Binding DisplayBaseCost, Mode=OneWay}" 
                                                TextDecorations="Strikethrough" 
-                                               Foreground="Red" 
+                                               Foreground="{Binding BaseCostColor, Mode=OneWay}" 
                                                Margin="0,0,8,0"
                                                Visibility="{Binding HasDiscountVisibility, Mode=OneWay}"/>
                                     <!-- Final price or regular price -->
                                     <TextBlock Text="{Binding DisplayFinalCost, Mode=OneWay}" 
                                                FontWeight="Bold" 
-                                               Foreground="Black"/>
+                                               Foreground="{Binding FinalCostColor, Mode=OneWay}"/>
                                 </StackPanel>
 
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="Ед. изм: " FontWeight="SemiBold"/>
-                                    <TextBlock Text="{Binding DisplayProductUnit, Mode=OneWay}" Margin="0,0,15,0"/>
-                                    <TextBlock Text="На складе: " FontWeight="SemiBold"/>
-                                    <TextBlock Text="{Binding ProductQuantityInStock, Mode=OneWay}" FontWeight="Bold"/>
+                                    <TextBlock Text="Ед. изм: " FontWeight="SemiBold" Foreground="{Binding TextColor, Mode=OneWay}"/>
+                                    <TextBlock Text="{Binding DisplayProductUnit, Mode=OneWay}" Foreground="{Binding TextColor, Mode=OneWay}" Margin="0,0,15,0"/>
+                                    <TextBlock Text="На складе: " FontWeight="SemiBold" Foreground="{Binding TextColor, Mode=OneWay}"/>
+                                    <TextBlock Text="{Binding ProductQuantityInStock, Mode=OneWay}" Foreground="{Binding TextColor, Mode=OneWay}" FontWeight="Bold"/>
                                 </StackPanel>
                             </StackPanel>
 

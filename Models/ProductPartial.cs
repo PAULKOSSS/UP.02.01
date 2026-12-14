@@ -189,9 +189,61 @@ namespace UP._02._01.Models
                 }
                 if (ProductDiscountCurrent > 15)
                 {
-                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F8F6FF"));
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#483D8B"));
                 }
                 return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF"));
+            }
+        }
+
+        [NotMapped]
+        public Brush TextColor
+        {
+            get
+            {
+                if (ProductQuantityInStock == 0 || ProductDiscountCurrent > 15)
+                {
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF"));
+                }
+                return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#000000"));
+            }
+        }
+
+        [NotMapped]
+        public Brush DescriptionColor
+        {
+            get
+            {
+                if (ProductQuantityInStock == 0 || ProductDiscountCurrent > 15)
+                {
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#E0E0E0"));
+                }
+                return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#555555"));
+            }
+        }
+
+        [NotMapped]
+        public Brush BaseCostColor
+        {
+            get
+            {
+                if (ProductQuantityInStock == 0 || ProductDiscountCurrent > 15)
+                {
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FF6B6B"));
+                }
+                return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FF0000"));
+            }
+        }
+
+        [NotMapped]
+        public Brush FinalCostColor
+        {
+            get
+            {
+                if (ProductQuantityInStock == 0 || ProductDiscountCurrent > 15)
+                {
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFD700"));
+                }
+                return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#000000"));
             }
         }
     }
