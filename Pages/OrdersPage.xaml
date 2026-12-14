@@ -46,7 +46,7 @@
 
         <!-- Orders Content -->
         <Grid Grid.Row="2" Margin="10">
-            <ListView x:Name="LvOrders" HorizontalContentAlignment="Stretch" SelectionMode="Single" MouseDoubleClick="LvOrders_MouseDoubleClick">
+            <ListView x:Name="LvOrders" HorizontalContentAlignment="Stretch" SelectionMode="Single" MouseDoubleClick="LvOrders_MouseDoubleClick" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                 <ListView.ItemContainerStyle>
                     <Style TargetType="ListViewItem">
                         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
@@ -68,7 +68,7 @@
 
                                             <!-- Left block -->
                                             <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                                <TextBlock FontSize="14" Margin="0,0,0,4">
+                                                <TextBlock FontSize="14" Margin="0,0,0,4" TextWrapping="Wrap">
                                                     <Run Text="Заказ №" FontWeight="Bold"/>
                                                     <Run Text="{Binding OrderID, Mode=OneWay}" FontWeight="Bold"/>
                                                     <Run Text=" — " FontWeight="Bold"/>

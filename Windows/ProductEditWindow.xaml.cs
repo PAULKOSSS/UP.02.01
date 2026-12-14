@@ -98,7 +98,7 @@ namespace UP._02._01.Windows
             }
             if (TxtCost != null)
             {
-                TxtCost.Text = _product.ProductCost.ToString();
+                TxtCost.Text = _product.ProductCost.ToString("F2");
             }
             if (TxtUnit != null)
             {
