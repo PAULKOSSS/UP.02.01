@@ -145,7 +145,7 @@
                                 <TextBlock Text="{Binding FormattedDiscountedPrice, Mode=OneWay}"
                                            FontSize="14"
                                            FontWeight="Bold"
-                                           Foreground="Green"
+                                           Foreground="Black"
                                            VerticalAlignment="Center"
                                            Margin="0,0,10,0">
                                     <TextBlock.Style>

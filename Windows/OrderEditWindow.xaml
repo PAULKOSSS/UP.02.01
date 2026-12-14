@@ -88,7 +88,7 @@
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Grid.Column="0" Text="{Binding ProductArticleNavigation.ProductName, Mode=OneWay}" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="1" Text="{Binding ProductCount, StringFormat='Кол-во: {0}', Mode=OneWay}" VerticalAlignment="Center"/>
-                                        <Button Grid.Column="2" Content="Удалить" Click="BtnRemoveItem_Click" Tag="{Binding ProductArticle}" Height="22" Background="#DC3545" Foreground="White"/>
+                                        <Button Grid.Column="2" Content="Удалить" Click="BtnRemoveItem_Click" Tag="{Binding ProductArticle}" Height="25" Background="#DC3545" Foreground="White"/>
                                     </Grid>
                                 </DataTemplate>
                             </ListView.ItemTemplate>
