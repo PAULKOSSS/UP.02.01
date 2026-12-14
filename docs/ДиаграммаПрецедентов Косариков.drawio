@@ -1,0 +1,174 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="biEwgVFfa3ANNALp3U6Z">
+    <mxGraphModel dx="2175" dy="1032" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" parent="1" style="whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fillColor=none" value="Информационная система ООО «ВелосипедДрайв»" vertex="1">
+          <mxGeometry height="800" width="809" x="525" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="cl" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1" value="Авторизованный&lt;br&gt;клиент" vertex="1">
+          <mxGeometry height="60" width="30" x="100" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="gu" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1" value="Гость" vertex="1">
+          <mxGeometry height="60" width="30" x="405" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="mg" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1" value="Менеджер" vertex="1">
+          <mxGeometry height="60" width="30" x="255" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="ad" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1" value="Администратор" vertex="1">
+          <mxGeometry height="60" width="30" x="405" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Авторизация в системе" vertex="1">
+          <mxGeometry height="42" width="154" x="566" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Выход из учетной записи" vertex="1">
+          <mxGeometry height="42" width="154" x="566" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="u3" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Вход в роли гостя" vertex="1">
+          <mxGeometry height="42" width="154" x="566" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="u4" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Поиск товаров" vertex="1">
+          <mxGeometry height="42" width="154" x="566" y="287" as="geometry" />
+        </mxCell>
+        <mxCell id="u5" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Фильтрация товаров&lt;br&gt;по размеру скидки" vertex="1">
+          <mxGeometry height="50" width="154" x="566" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="u6" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Сортировка товаров&lt;br&gt;(склад, цена, скидка)" vertex="1">
+          <mxGeometry height="50" width="154" x="566" y="421" as="geometry" />
+        </mxCell>
+        <mxCell id="u7" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Просмотр списка&lt;br&gt;заказов" vertex="1">
+          <mxGeometry height="50" width="154" x="566" y="497" as="geometry" />
+        </mxCell>
+        <mxCell id="u8" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Удаление заказа" vertex="1">
+          <mxGeometry height="42" width="154" x="566" y="561" as="geometry" />
+        </mxCell>
+        <mxCell id="u9" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Удаление товара" vertex="1">
+          <mxGeometry height="42" width="154" x="566" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="u10" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Добавление и&lt;br&gt;редактирование заказа" vertex="1">
+          <mxGeometry height="50" width="154" x="566" y="682" as="geometry" />
+        </mxCell>
+        <mxCell id="u11" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Загрузка и сжатие&lt;br&gt;фото (300x200)" vertex="1">
+          <mxGeometry height="50" width="154" x="566" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Просмотр каталога&lt;br&gt;товаров" vertex="1">
+          <mxGeometry height="50" width="170" x="862" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Проверка наличия&lt;br&gt;товара в заказах" vertex="1">
+          <mxGeometry height="50" width="170" x="862" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Валидация дат и&lt;br&gt;реквизитов заказа" vertex="1">
+          <mxGeometry height="50" width="170" x="862" y="626" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Редактирование товара" vertex="1">
+          <mxGeometry height="50" width="170" x="862" y="695" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Добавление товара" vertex="1">
+          <mxGeometry height="50" width="170" x="862" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="ellipse;whiteSpace=wrap;html=1" value="Валидация данных&lt;br&gt;товара" vertex="1">
+          <mxGeometry height="50" width="150" x="1157" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="g1" edge="1" parent="1" source="mg" style="endArrow=block;endFill=0;endSize=12;html=1" target="cl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" edge="1" parent="1" source="ad" style="endArrow=block;endFill=0;endSize=12;html=1" target="mg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="cl" style="endArrow=none;html=1" target="u1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="cl" style="endArrow=none;html=1" target="u2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="cl" style="endArrow=none;html=1;curved=1" target="c1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="115" y="990" />
+              <mxPoint x="960" y="990" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a4" edge="1" parent="1" source="gu" style="endArrow=none;html=1" target="u2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" edge="1" parent="1" source="gu" style="endArrow=none;html=1" target="u3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" edge="1" parent="1" source="gu" style="endArrow=none;html=1;curved=1" target="c1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="60" />
+              <mxPoint x="960" y="100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a7" edge="1" parent="1" source="mg" style="endArrow=none;html=1" target="u4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a8" edge="1" parent="1" source="mg" style="endArrow=none;html=1" target="u5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a9" edge="1" parent="1" source="mg" style="endArrow=none;html=1" target="u6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a10" edge="1" parent="1" source="mg" style="endArrow=none;html=1" target="u7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a11" edge="1" parent="1" source="ad" style="endArrow=none;html=1" target="u8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a12" edge="1" parent="1" source="ad" style="endArrow=none;html=1" target="u9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a13" edge="1" parent="1" source="ad" style="endArrow=none;html=1" target="u10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a14" edge="1" parent="1" source="ad" style="endArrow=none;html=1;curved=1" target="c4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="840" />
+              <mxPoint x="860" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a15" edge="1" parent="1" source="ad" style="endArrow=none;html=1;curved=1" target="c5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="900" />
+              <mxPoint x="900" y="890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="u4" style="endArrow=open;endSize=10;dashed=1;html=1" target="c1" value="extend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="u5" style="endArrow=open;endSize=10;dashed=1;html=1" target="c1" value="extend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="u6" style="endArrow=open;endSize=10;dashed=1;html=1" target="c1" value="extend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="u11" style="endArrow=open;endSize=10;dashed=1;html=1" target="c4" value="extend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="u11" style="endArrow=open;endSize=10;dashed=1;html=1" target="c5" value="extend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i1" edge="1" parent="1" source="u9" style="endArrow=open;endSize=10;dashed=1;html=1" target="c2" value="include">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i2" edge="1" parent="1" source="u10" style="endArrow=open;endSize=10;dashed=1;html=1" target="c3" value="include">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i3" edge="1" parent="1" source="c4" style="endArrow=open;endSize=10;dashed=1;html=1" target="c6" value="include">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i4" edge="1" parent="1" source="c5" style="endArrow=open;endSize=10;dashed=1;html=1" target="c6" value="include">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
